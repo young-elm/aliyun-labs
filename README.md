@@ -1,12 +1,20 @@
-# 阿里云「云工开物」高校实验合集
+# 课程实验与项目合集
 
-电子科技大学 · AI 辅助的程序设计与开发 课程实验记录。
+电子科技大学 · AI 辅助的程序设计与开发。三个云工开物实验 + 一个独立课程项目。
+
+## 实验
 
 | 实验 | 目录 | 形态 | 说明 |
 |---|---|---|---|
 | AI编程：快速打造专属读书笔记系统 | [`lab1-reading-notes/`](lab1-reading-notes/) | 有代码 | 单文件前端 + 零依赖 Node 服务，部署到 ECS |
 | RAG：搭建智能学习助手 | [`lab2-rag-assistant/`](lab2-rag-assistant/) | 纯配置 | 阿里云百炼上建知识库 + Agent 2.0 应用，双教材双库 |
 | 用DeepSeek 搭建课程学习助手 | [`lab3-deepseek-geo/`](lab3-deepseek-geo/) | 纯配置 | 百炼 + DeepSeek-R1，单教材单库，重点是出题格式与知识边界 |
+
+## 项目
+
+| 项目 | 目录 | 形态 | 说明 |
+|---|---|---|---|
+| 大学生人格数字预测 H5 | [`projects/digital-forecast/`](projects/digital-forecast/) | 有代码 | MBTI 倾向 + 职业方向 + 虚拟形象 + 朋友圈文案，零依赖静态站 |
 
 ---
 
@@ -50,7 +58,20 @@ node server.js        # 打开 http://127.0.0.1/
 
 ---
 
-## 两个实验的账
+## 项目 · 大学生人格数字预测 H5
+
+2026 年 10 月做的课程项目，从独立仓库 [`young-elm/digital-forecast`](https://github.com/young-elm/digital-forecast) 整份搬进来。**只搬了文件，原来的提交历史没跟过来**，原仓库也还留着。
+
+- 纯静态：`index.html` + `js/` + `styles/`，零依赖；`serve.js` 起本地服务
+- 题库驱动：`js/data/questions.js` 出题 → `js/scoring.js` 算 MBTI 倾向 → 匹配职业方向（`js/data/careers.js`）、拼虚拟形象（`js/avatar.js`）、生成朋友圈文案（`js/sharecard.js` + `js/data/copy.js`）
+- `deploy/` 里带一套 nginx 配置 + 服务器初始化脚本；`tools/validate.js` 校验题库数据一致性
+
+```bash
+cd projects/digital-forecast
+node serve.js
+```
+
+---
 
 ## 三个实验的账
 
